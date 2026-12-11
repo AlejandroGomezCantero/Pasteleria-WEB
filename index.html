@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR & SUCRE — Haute Pâtisserie & Atelier del Cacao</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: {
+                            950: '#080706',
+                            900: '#0E0D0C',
+                            850: '#13110F',
+                            800: '#171513',
+                            700: '#221E1B',
+                        },
+                        bronze: {
+                            800: '#332C24',
+                            700: '#4A3F33',
+                            600: '#6E5D4B',
+                        },
+                        champagne: {
+                            300: '#E8CE7A',
+                            400: '#D4AF37',
+                            500: '#B89428',
+                        },
+                        ivory: {
+                            50: '#FAF7F2',
+                            100: '#F5F0E8',
+                            200: '#DFD6C7',
+                            300: '#B5AA99',
+                            400: '#8A8072',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0E0D0C;
+            color: #F5F0E8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        .glass-editorial {
+            background: rgba(14, 13, 12, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .editorial-card {
+            background-color: #171513;
+            border: 1px solid #332C24;
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-card:hover {
+            border-color: #D4AF37;
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75);
+        }
+        /* Animación sutil para toasts */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-anim {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Líneas finas editoriales */
+        .hairline-gold {
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+            height: 1px;
+        }
+        /* Scrollbar oscuro refinado */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0E0D0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #332C24;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-champagne-400 selection:text-obsidian-900">
+
+    <!-- 1. BARRA DE NAVEGACIÓN MINIMALISTA FLOTANTE -->
+    <header class="sticky top-0 z-40 glass-editorial border-b border-bronze-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo Tipográfico -->
+                <a href="#inicio" class="group flex flex-col">
+                    <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-[0.18em] text-ivory-100 uppercase leading-none group-hover:text-champagne-400 transition-colors">
+                        NOIR & SUCRE
+                    </span>
+                    <span class="text-[10px] tracking-[0.38em] text-champagne-400 uppercase mt-1.5 font-medium">
+                        Haute Pâtisserie
+                    </span>
+                </a>
+
+                <!-- Enlaces Limpios Desktop -->
+                <nav class="hidden lg:flex items-center space-x-10">
+                    <a href="#coleccion" class="text-xs uppercase tracking-[0.22em] text-ivory-200 hover:text-champagne-400 transition-colors">Colección</a>
+                    <a href="#atelier" class="text-xs uppercase tracking-[0.22em] text-ivory-200 hover:text-champagne-400 transition-colors">Atelier a Medida</a>
+                    <a href="#maestro" class="text-xs uppercase tracking-[0.22em] text-ivory-200 hover:text-champagne-400 transition-colors">El Maestro</a>
+                    <a href="#degustacion" class="text-xs uppercase tracking-[0.22em] text-ivory-200 hover:text-champagne-400 transition-colors">Degustación</a>
+                    <a href="#boutique" class="text-xs uppercase tracking-[0.22em] text-ivory-200 hover:text-champagne-400 transition-colors">Boutique</a>
+                </nav>
+
+                <!-- Botón Cesta y Menú Móvil -->
+                <div class="flex items-center gap-4">
+                    <button id="open-cart-btn" aria-label="Abrir cesta" class="flex items-center gap-3 px-4 py-2.5 border border-bronze-800 hover:border-champagne-400 bg-obsidian-800/80 text-ivory-100 transition-all group">
+                        <span class="hidden sm:inline text-[11px] uppercase tracking-[0.2em] text-ivory-300 group-hover:text-ivory-100">Caja</span>
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-champagne-400"></i>
+                        <span id="cart-count" class="text-xs font-semibold text-champagne-400 border-l border-bronze-800 pl-2.5">0</span>
+                    </button>
+
+                    <button id="mobile-menu-toggle" aria-label="Abrir menú" class="lg:hidden p-2 text-ivory-100 hover:text-champagne-400">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-950 border-b border-bronze-800 px-6 py-6 space-y-4">
+            <a href="#coleccion" class="mobile-nav-link block text-xs uppercase tracking-[0.25em] text-ivory-200 hover:text-champagne-400 py-1.5">Colección</a>
+            <a href="#atelier" class="mobile-nav-link block text-xs uppercase tracking-[0.25em] text-ivory-200 hover:text-champagne-400 py-1.5">Atelier a Medida</a>
+            <a href="#maestro" class="mobile-nav-link block text-xs uppercase tracking-[0.25em] text-ivory-200 hover:text-champagne-400 py-1.5">El Maestro</a>
+            <a href="#degustacion" class="mobile-nav-link block text-xs uppercase tracking-[0.25em] text-ivory-200 hover:text-champagne-400 py-1.5">Degustación</a>
+            <a href="#boutique" class="mobile-nav-link block text-xs uppercase tracking-[0.25em] text-ivory-200 hover:text-champagne-400 py-1.5">Boutique</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO EDITORIAL SPLIT-SCREEN -->
+    <section id="inicio" class="relative min-h-[88vh] flex items-center border-b border-bronze-800/70">
+        <!-- Resplandor ambiental dorado sutil -->
+        <div class="absolute top-1/4 left-1/4 w-[480px] h-[480px] bg-champagne-400/5 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Mitad Izquierda: Narrativa Editorial Asimétrica -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-[1px] bg-champagne-400"></span>
+                        <span class="text-[11px] uppercase tracking-[0.32em] text-champagne-400 font-medium">
+                            Edición Otoño / Invierno · París · Madrid · Sevilla
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl xl:text-[72px] font-normal text-ivory-100 leading-[1.03] tracking-tight">
+                        Arquitectura del <span class="italic text-champagne-400">Cacao</span> y la Alta Repostería
+                    </h1>
+
+                    <p class="text-ivory-300 text-base sm:text-lg font-light leading-relaxed max-w-xl">
+                        Cada creación nace como una escultura efímera: geometría precisa, texturas contrastadas y orígenes puros trabajados bajo la disciplina silenciosa de la alta pastelería francesa contemporánea.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#coleccion" class="px-8 py-4 bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 text-xs uppercase tracking-[0.22em] font-semibold text-center transition-all">
+                            Explorar Colección
+                        </a>
+                        <a href="#degustacion" class="px-8 py-4 border border-bronze-700 hover:border-champagne-400 text-ivory-100 text-xs uppercase tracking-[0.22em] font-medium text-center transition-all">
+                            Reservar Degustación
+                        </a>
+                    </div>
+
+                    <!-- Datos Destacados -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-8 border-t border-bronze-800/80">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-ivory-400">Selección</p>
+                            <p class="font-serif text-xl text-ivory-100 mt-1">Cacao de Origen Único · 72%</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-ivory-400">Obrador Nocturno</p>
+                            <p class="font-serif text-xl text-ivory-100 mt-1">Horneado cada mañana a las 05:30</p>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-ivory-400">Fermentación</p>
+                            <p class="font-serif text-xl text-ivory-100 mt-1">Masa Madre · 48 Horas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mitad Derecha: Fotografía Arquitectónica con Etiqueta Flotante -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative p-3 sm:p-4 border border-bronze-800 bg-obsidian-800/60">
+                        <!-- Esquinas decorativas doradas -->
+                        <div class="absolute -top-1.5 -left-1.5 w-5 h-5 border-t border-l border-champagne-400"></div>
+                        <div class="absolute -bottom-1.5 -right-1.5 w-5 h-5 border-b border-r border-champagne-400"></div>
+
+                        <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-950">
+                            <img 
+                                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85" 
+                                alt="Entremet Obsidiana Noir y Oro 24k de Noir & Sucre" 
+                                class="w-full h-full object-cover brightness-90 contrast-105 hover:scale-105 transition-transform duration-1000"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x1000/171513/D4AF37?text=NOIR+%26+SUCRE';"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/15 to-transparent"></div>
+                        </div>
+
+                        <!-- Etiqueta Flotante de Pieza de Temporada -->
+                        <div class="sm:absolute sm:-left-8 sm:bottom-10 mt-4 sm:mt-0 bg-obsidian-900/95 border border-bronze-700 p-5 sm:max-w-xs backdrop-blur-md shadow-2xl">
+                            <div class="flex items-center justify-between gap-4 mb-2">
+                                <span class="text-[10px] uppercase tracking-[0.28em] text-champagne-400">Pieza de Temporada</span>
+                                <span class="font-serif text-lg text-champagne-400">14,50 €</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-ivory-100">L'Obsidienne Noire</h3>
+                            <p class="text-xs text-ivory-300 mt-1.5 leading-relaxed">
+                                Ganache montada de cacao Chuao 75%, praliné crujiente de avellana tostada y lámina de oro comestible.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VITRINA DE COLECCIÓN (CATÁLOGO INTERACTIVO) -->
+    <section id="coleccion" class="py-24 lg:py-32 bg-obsidian-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <!-- Cabecera Editorial -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.32em] text-champagne-400 block mb-3">01 · La Vitrina</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory-100">Colección de Autor</h2>
+                </div>
+                <p class="text-sm text-ivory-300 max-w-md font-light leading-relaxed">
+                    Producción diaria limitada. Cada pieza se termina al alba para preservar la pureza aromática de sus coberturas y rellenos.
+                </p>
+            </div>
+
+            <!-- Pestañas Minimalistas de Filtro -->
+            <div id="collection-tabs" class="flex flex-wrap items-center gap-6 sm:gap-9 border-b border-bronze-800 pb-4 mb-12">
+                <button data-filter="Todas" class="tab-btn active text-xs uppercase tracking-[0.22em] pb-2 border-b-2 border-champagne-400 text-champagne-400 font-semibold transition-all">
+                    Todas las Piezas
+                </button>
+                <button data-filter="Entremets de Autor" class="tab-btn text-xs uppercase tracking-[0.22em] pb-2 border-b-2 border-transparent text-ivory-400 hover:text-ivory-100 transition-all">
+                    Entremets de Autor
+                </button>
+                <button data-filter="Viennoiserie" class="tab-btn text-xs uppercase tracking-[0.22em] pb-2 border-b-2 border-transparent text-ivory-400 hover:text-ivory-100 transition-all">
+                    Viennoiserie
+                </button>
+                <button data-filter="Bombonería & Macarons" class="tab-btn text-xs uppercase tracking-[0.22em] pb-2 border-b-2 border-transparent text-ivory-400 hover:text-ivory-100 transition-all">
+                    Bombonería & Macarons
+                </button>
+                <button data-filter="Sin Gluten" class="tab-btn text-xs uppercase tracking-[0.22em] pb-2 border-b-2 border-transparent text-ivory-400 hover:text-ivory-100 transition-all">
+                    Sin Gluten
+                </button>
+            </div>
+
+            <!-- Grid de 8 Creaciones -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <!-- Renderizado dinámico JS -->
+            </div>
+        </div>
+    </section>
+
+    <div class="hairline-gold"></div>
+
+    <!-- 4. ATELIER DE ALTA COSTURA DULCE (CONFIGURADOR INTERACTIVO DE TARTAS) -->
+    <section id="atelier" class="py-24 lg:py-32 bg-obsidian-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="max-w-3xl mb-16">
+                <span class="text-[11px] uppercase tracking-[0.32em] text-champagne-400 block mb-3">02 · Alta Costura Dulce</span>
+                <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory-100">Atelier de Creación a Medida</h2>
+                <p class="text-ivory-300 text-sm sm:text-base font-light mt-4 leading-relaxed">
+                    Concibe una pieza única para tus celebraciones más íntimas. Selecciona la arquitectura de capas, los perfiles aromáticos y el acabado final de nuestro maestro pastelero.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 border border-bronze-800 bg-obsidian-800">
+                
+                <!-- Columna Izquierda: Visualización Arquitectónica Dinámica SVG -->
+                <div class="lg:col-span-5 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-bronze-800 flex flex-col justify-between bg-gradient-to-b from-obsidian-900 to-obsidian-850">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.28em] text-ivory-400 mb-6">
+                            <span>Plano Arquitectónico</span>
+                            <span id="blueprint-dimensions" class="text-champagne-400">Ø 20 CM · H 7.5 CM</span>
+                        </div>
+
+                        <!-- Lienzo SVG de la Tarta de Autor -->
+                        <div class="relative py-8 px-4 border border-bronze-800/70 bg-obsidian-950/80 flex flex-col items-center justify-center">
+                            <!-- Líneas de cota técnicas -->
+                            <div class="absolute top-3 left-3 text-[9px] font-mono text-ivory-400/60">FIG. 01 — SECCIÓN TRANSVERSAL</div>
+                            
+                            <svg id="atelier-cake-svg" class="w-64 h-52 transition-all duration-500" viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Pedestal Negro Mate y Oro -->
+                                <rect x="40" y="176" width="200" height="4" fill="#D4AF37" fill-opacity="0.75"/>
+                                <rect x="115" y="180" width="50" height="14" fill="#221E1B"/>
+                                <rect x="85" y="194" width="110" height="3" fill="#6E5D4B"/>
+
+                                <!-- Capa 1: Base & Bizcocho -->
+                                <rect id="layer-base" x="62" y="148" width="156" height="26" rx="2" fill="#C9A87C"/>
+                                
+                                <!-- Capa 2: Mousse & Interior -->
+                                <rect id="layer-mousse" x="62" y="96" width="156" height="52" fill="#3B231A"/>
+
+                                <!-- Inserto central sutil -->
+                                <rect id="layer-insert" x="82" y="116" width="116" height="10" rx="5" fill="#D4AF37" fill-opacity="0.35"/>
+
+                                <!-- Capa 3: Glaseado & Acabado Exterior -->
+                                <path id="layer-glaze" d="M58 92 C58 84 65 80 74 80 H206 C215 80 222 84 222 92 V174 H216 V98 C216 94 212 92 208 92 H72 C68 92 64 94 64 98 V174 H58 V92 Z" fill="#12100E"/>
+                                <rect id="layer-glaze-top" x="60" y="80" width="160" height="14" rx="5" fill="#12100E"/>
+
+                                <!-- Detalle Pan de Oro / Decoración Superior -->
+                                <g id="gold-leaf-accent">
+                                    <path d="M122 72 L134 62 L145 70 L158 58 L164 74 Z" fill="#D4AF37"/>
+                                    <circle cx="114" cy="75" r="2.5" fill="#E8CE7A"/>
+                                    <circle cx="168" cy="76" r="2" fill="#E8CE7A"/>
+                                </g>
+                            </svg>
+
+                            <!-- Placa caligráfica preview -->
+                            <div class="mt-4 px-5 py-2 border border-bronze-800 bg-obsidian-900 text-center min-w-[210px]">
+                                <span class="block text-[9px] uppercase tracking-[0.25em] text-ivory-400">Placa de Chocolate</span>
+                                <p id="atelier-inscription-preview" class="font-serif italic text-base text-champagne-300 mt-0.5">
+                                    Sin dedicatoria
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Ficha Técnica Dinámica -->
+                        <div class="mt-8 space-y-3 text-xs border-t border-bronze-800 pt-6">
+                            <div class="flex justify-between">
+                                <span class="text-ivory-400 uppercase tracking-wider">Formato</span>
+                                <span id="spec-size" class="text-ivory-100 font-medium">10 Comensales (Ø 20 cm)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-ivory-400 uppercase tracking-wider">Base</span>
+                                <span id="spec-base" class="text-ivory-100 font-medium">Dacquoise de Almendra</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-ivory-400 uppercase tracking-wider">Corazón</span>
+                                <span id="spec-mousse" class="text-ivory-100 font-medium">Chocolate Negro Madagascar</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-ivory-400 uppercase tracking-wider">Acabado</span>
+                                <span id="spec-glaze" class="text-ivory-100 font-medium">Glaseado Espejo Obsidiana</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Valoración Total -->
+                    <div class="mt-8 pt-6 border-t border-bronze-800 flex items-baseline justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-ivory-400 block">Inversión Total</span>
+                            <span id="atelier-total-price" class="font-serif text-4xl sm:text-5xl text-champagne-400">54,00 €</span>
+                        </div>
+                        <span class="text-[11px] text-ivory-400">Encargo con 48h de antelación</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Controles de Diseño -->
+                <form id="atelier-form" class="lg:col-span-7 p-8 sm:p-12 space-y-8">
+                    <!-- 1. Tamaño / Comensales -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.22em] text-champagne-400 mb-3">I. Proporción & Comensales</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="atelierSize" value="6 Comensales" data-dim="Ø 16 CM · H 7.0 CM" data-price="42" class="peer sr-only">
+                                <div class="p-3.5 border border-bronze-800 peer-checked:border-champagne-400 peer-checked:bg-obsidian-700 transition-all text-center">
+                                    <span class="font-serif text-xl text-ivory-100 block">6 pers.</span>
+                                    <span class="text-[11px] text-ivory-400">42,00 €</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="atelierSize" value="10 Comensales" data-dim="Ø 20 CM · H 7.5 CM" data-price="54" class="peer sr-only" checked>
+                                <div class="p-3.5 border border-bronze-800 peer-checked:border-champagne-400 peer-checked:bg-obsidian-700 transition-all text-center">
+                                    <span class="font-serif text-xl text-ivory-100 block">10 pers.</span>
+                                    <span class="text-[11px] text-ivory-400">54,00 €</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="atelierSize" value="16 Comensales" data-dim="Ø 24 CM · H 8.0 CM" data-price="76" class="peer sr-only">
+                                <div class="p-3.5 border border-bronze-800 peer-checked:border-champagne-400 peer-checked:bg-obsidian-700 transition-all text-center">
+                                    <span class="font-serif text-xl text-ivory-100 block">16 pers.</span>
+                                    <span class="text-[11px] text-ivory-400">76,00 €</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="atelierSize" value="24 Comensales" data-dim="Ø 28 CM · H 8.5 CM" data-price="105" class="peer sr-only">
+                                <div class="p-3.5 border border-bronze-800 peer-checked:border-champagne-400 peer-checked:bg-obsidian-700 transition-all text-center">
+                                    <span class="font-serif text-xl text-ivory-100 block">24 pers.</span>
+                                    <span class="text-[11px] text-ivory-400">105,00 €</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Base & Bizcocho -->
+                    <div>
+                        <label for="atelier-base" class="block text-xs uppercase tracking-[0.22em] text-champagne-400 mb-3">II. Base & Bizcocho</label>
+                        <select id="atelier-base" class="w-full p-4 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                            <option value="Dacquoise de Almendra" data-extra="0" data-color="#C9A87C">Dacquoise de Almendra Marcona Tostada (Incluido)</option>
+                            <option value="Sablé Bretón de Cacao" data-extra="4" data-color="#3A2218">Sablé Bretón de Cacao y Flor de Sal (+4,00 €)</option>
+                            <option value="Genovés de Pistacho" data-extra="5" data-color="#7B8F56">Bizcocho Genovés de Pistacho de Bronte (+5,00 €)</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. Mousse & Interior -->
+                    <div>
+                        <label for="atelier-mousse" class="block text-xs uppercase tracking-[0.22em] text-champagne-400 mb-3">III. Mousse & Corazón Interior</label>
+                        <select id="atelier-mousse" class="w-full p-4 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                            <option value="Chocolate Negro Madagascar" data-extra="0" data-color="#2B1812" data-insert="#D4AF37">Mousse de Chocolate Negro Madagascar 72% (Incluido)</option>
+                            <option value="Vainilla Bourbon & Caramelo Salado" data-extra="4" data-color="#DFC9A6" data-insert="#B5752D">Vainilla Bourbon & Toffee de Caramelo Salado (+4,00 €)</option>
+                            <option value="Frambuesa & Rosa" data-extra="5" data-color="#8A2838" data-insert="#E598A5">Mousse de Frambuesa Silvestre & Agua de Rosa (+5,00 €)</option>
+                            <option value="Gianduja & Avellana" data-extra="6" data-color="#6B442A" data-insert="#C89D66">Gianduja Crujiente & Avellana del Piamonte (+6,00 €)</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. Glaseado & Acabado -->
+                    <div>
+                        <label for="atelier-glaze" class="block text-xs uppercase tracking-[0.22em] text-champagne-400 mb-3">IV. Glaseado & Acabado Exterior</label>
+                        <select id="atelier-glaze" class="w-full p-4 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                            <option value="Glaseado Espejo Obsidiana" data-extra="0" data-color="#110F0D" data-gold="subtle">Glaseado Espejo Obsidiana de Cacao Puro (Incluido)</option>
+                            <option value="Terciopelo Cacao" data-extra="5" data-color="#3E2318" data-gold="subtle">Efecto Terciopelo Cacao Bronce Pulverizado (+5,00 €)</option>
+                            <option value="Pan de Oro 24k" data-extra="12" data-color="#181512" data-gold="rich">Glaseado Noir con Láminas de Pan de Oro 24k (+12,00 €)</option>
+                        </select>
+                    </div>
+
+                    <!-- 5. Dedicatoria Caligráfica -->
+                    <div>
+                        <label for="atelier-inscription" class="block text-xs uppercase tracking-[0.22em] text-champagne-400 mb-3">
+                            V. Dedicatoria Caligráfica en Placa de Chocolate <span class="text-ivory-400 normal-case tracking-normal">(Opcional, máx. 32 caracteres)</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="atelier-inscription" 
+                            maxlength="32" 
+                            placeholder="Ej. Pour Camille · Aniversario" 
+                            class="w-full p-4 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 placeholder:text-ivory-400/50 text-sm focus:outline-none"
+                        >
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-8 bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 text-xs uppercase tracking-[0.24em] font-semibold transition-all flex items-center justify-center gap-3">
+                        <span>Incorporar Creación a la Caja</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FILOSOFÍA & EL MAESTRO (EL OBRADOR) -->
+    <section id="maestro" class="py-24 lg:py-32 bg-obsidian-900 border-t border-bronze-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+                
+                <!-- Imagen Editorial Vertical -->
+                <div class="lg:col-span-5 relative">
+                    <div class="aspect-[3/4] overflow-hidden border border-bronze-800 bg-obsidian-950">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=85" 
+                            alt="Maestro pastelero atemperando chocolate negro en el obrador" 
+                            class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-1000"
+                            onerror="this.onerror=null; this.src='https://placehold.co/700x900/171513/D4AF37?text=El+Obrador';"
+                        >
+                    </div>
+                    <div class="mt-4 flex justify-between text-[11px] uppercase tracking-[0.22em] text-ivory-400">
+                        <span>Atelier Central · 05:30 AM</span>
+                        <span>Atemperado sobre Mármol</span>
+                    </div>
+                </div>
+
+                <!-- Manifiesto Editorial -->
+                <div class="lg:col-span-7 space-y-8">
+                    <span class="text-[11px] uppercase tracking-[0.32em] text-champagne-400 block">03 · Filosofía & El Obrador</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory-100 leading-[1.08]">
+                        La precisión de un relojero, la sensibilidad de un perfumista
+                    </h2>
+
+                    <blockquote class="border-l-2 border-champagne-400 pl-6 py-1 font-serif italic text-2xl sm:text-3xl text-ivory-200 leading-snug">
+                        “Reducimos el azúcar al mínimo indispensable para que hable el carácter mineral del cacao, la acidez vibrante de la fruta fresca y la mantequilla avellanada.”
+                    </blockquote>
+
+                    <p class="text-ivory-300 text-sm sm:text-base font-light leading-relaxed">
+                        Bajo la dirección del Chef Pastelero <strong>Henri Valmont</strong>, nuestro obrador trabaja exclusivamente con plantaciones de cacao de trazabilidad directa en Madagascar, Venezuela y Perú. Nuestros hojaldres descansan 48 horas en cámara controlada antes de ser laminados con mantequilla seca de Poitou-Charentes.
+                    </p>
+
+                    <!-- Métricas de Rigor Artesanal -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-bronze-800">
+                        <div class="p-5 bg-obsidian-800 border border-bronze-800/80">
+                            <span class="font-serif text-3xl text-champagne-400 block">-35%</span>
+                            <span class="text-xs uppercase tracking-wider text-ivory-100 mt-1 block">Menos Azúcar</span>
+                            <p class="text-xs text-ivory-400 mt-1.5 font-light">Equilibrio limpio que resalta el ingrediente noble.</p>
+                        </div>
+                        <div class="p-5 bg-obsidian-800 border border-bronze-800/80">
+                            <span class="font-serif text-3xl text-champagne-400 block">48h</span>
+                            <span class="text-xs uppercase tracking-wider text-ivory-100 mt-1 block">Laminado Lento</span>
+                            <p class="text-xs text-ivory-400 mt-1.5 font-light">Alveolado aéreo y crujido cristalino en viennoiserie.</p>
+                        </div>
+                        <div class="p-5 bg-obsidian-800 border border-bronze-800/80">
+                            <span class="font-serif text-3xl text-champagne-400 block">100%</span>
+                            <span class="text-xs uppercase tracking-wider text-ivory-100 mt-1 block">Cobertura Pura</span>
+                            <p class="text-xs text-ivory-400 mt-1.5 font-light">Sin grasas vegetales añadidas ni aromas sintéticos.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. EXPERIENCIA SALÓN DE TÉ & RESERVA DE DEGUSTACIÓN -->
+    <section id="degustacion" class="py-24 lg:py-32 bg-obsidian-950 border-t border-bronze-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-[11px] uppercase tracking-[0.32em] text-champagne-400 block mb-3">04 · Salón Privado</span>
+                <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-ivory-100">Degustación & Maridaje</h2>
+                <p class="text-ivory-300 text-sm sm:text-base font-light mt-4">
+                    Un ritual pausado en nuestro salón de luz tenue. Dos recorridos sensoriales diseñados para descubrir nuestras creaciones recién emplatadas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+                
+                <!-- Dos Menús de Degustación (Columna Izquierda) -->
+                <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+                    <!-- Menú 1 -->
+                    <div class="editorial-card p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-4 border-b border-bronze-800 pb-4">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-[0.28em] text-champagne-400">Recorrido I · Tarde</span>
+                                    <h3 class="font-serif text-3xl text-ivory-100 mt-1">Maridaje Clásico</h3>
+                                </div>
+                                <span class="font-serif text-3xl text-champagne-400">36 € <span class="text-xs font-sans text-ivory-400">/ pers.</span></span>
+                            </div>
+                            <ul class="mt-5 space-y-2.5 text-sm text-ivory-300 font-light">
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Pieza de viennoiserie hojaldrada tibia</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Dos entremets de temporada a elección</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Trío de macarons y bombones de ganache</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Infusión botánica de altura o café de especialidad</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Menú 2 -->
+                    <div class="editorial-card p-8 flex flex-col justify-between relative">
+                        <span class="absolute top-4 right-4 text-[9px] uppercase tracking-[0.25em] px-2.5 py-1 border border-champagne-400/50 text-champagne-400">
+                            Signature
+                        </span>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-4 border-b border-bronze-800 pb-4">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-[0.28em] text-champagne-400">Recorrido II · Nocturno</span>
+                                    <h3 class="font-serif text-3xl text-ivory-100 mt-1">Experiencia Cacao & Champán</h3>
+                                </div>
+                                <span class="font-serif text-3xl text-champagne-400">64 € <span class="text-xs font-sans text-ivory-400">/ pers.</span></span>
+                            </div>
+                            <ul class="mt-5 space-y-2.5 text-sm text-ivory-300 font-light">
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Cata vertical de 3 orígenes puros de cacao (70% - 85%)</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Entremet L'Obsidienne Noire terminado en mesa con oro 24k</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Postre al plato de cítricos y vainilla Bourbon</li>
+                                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 bg-champagne-400"></span> Copa de Champagne Blanc de Blancs Grand Cru</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario Interactivo de Reserva (Columna Derecha) -->
+                <div class="lg:col-span-6 bg-obsidian-800 border border-bronze-800 p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.28em] text-champagne-400">Reserva de Mesa</span>
+                        <h3 class="font-serif text-3xl text-ivory-100 mt-1">Asegura tu Experiencia</h3>
+                        <p class="text-xs text-ivory-400 mt-2 mb-6">Aforo limitado a 14 mesas íntimas por servicio.</p>
+
+                        <form id="tasting-form" class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-[0.2em] text-ivory-300 mb-1.5">Nombre del Titular</label>
+                                <input type="text" id="res-name" required placeholder="Ej. Alejandro Mendoza" class="w-full p-3.5 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-[0.2em] text-ivory-300 mb-1.5">Experiencia</label>
+                                    <select id="res-menu" class="w-full p-3.5 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                                        <option value="Maridaje Clásico (36 €)">Maridaje Clásico (36 €)</option>
+                                        <option value="Experiencia Cacao & Champán (64 €)">Experiencia Cacao & Champán (64 €)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-[0.2em] text-ivory-300 mb-1.5">Comensales</label>
+                                    <select id="res-guests" class="w-full p-3.5 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                                        <option value="2 Personas">2 Personas</option>
+                                        <option value="3 Personas">3 Personas</option>
+                                        <option value="4 Personas">4 Personas</option>
+                                        <option value="6 Personas (Mesa Privada)">6 Personas (Mesa Privada)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-[0.2em] text-ivory-300 mb-1.5">Fecha</label>
+                                    <input type="date" id="res-date" required class="w-full p-3.5 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-[0.2em] text-ivory-300 mb-1.5">Franja Horaria</label>
+                                    <select id="res-time" class="w-full p-3.5 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-ivory-100 text-sm focus:outline-none">
+                                        <option value="16:30 — Servicio de Tarde">16:30 — Servicio de Tarde</option>
+                                        <option value="18:30 — Hora Dorada">18:30 — Hora Dorada</option>
+                                        <option value="20:30 — Velada Privada">20:30 — Velada Privada</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" class="w-full py-4 bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 text-xs uppercase tracking-[0.24em] font-semibold transition-all">
+                                    Confirmar Reserva en Salón
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tarjeta de Confirmación Instantánea (oculta hasta reservar) -->
+                    <div id="reservation-confirmation" class="hidden mt-6 p-5 border border-champagne-400 bg-obsidian-950 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] uppercase tracking-[0.28em] text-champagne-400">Reserva Confirmada</span>
+                            <span id="res-code" class="font-mono text-xs text-champagne-400 font-bold">#NS-904</span>
+                        </div>
+                        <p id="res-summary-text" class="text-xs text-ivory-200 leading-relaxed"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER EDITORIAL & BOUTIQUES -->
+    <footer id="boutique" class="bg-obsidian-950 border-t border-bronze-800 pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-bronze-800">
+                
+                <!-- Marca y Manifiesto Breve -->
+                <div class="lg:col-span-4 space-y-4">
+                    <span class="font-serif text-2xl tracking-[0.2em] text-ivory-100 uppercase block">NOIR & SUCRE</span>
+                    <p class="text-xs text-ivory-400 leading-relaxed max-w-sm">
+                        Alta repostería contemporánea. Cacao de origen único, fermentación lenta y arquitectura dulce elaborada artesanalmente cada día.
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <a href="#inicio" aria-label="Instagram" class="p-2.5 border border-bronze-800 hover:border-champagne-400 text-ivory-300 hover:text-champagne-400 transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#degustacion" aria-label="Contacto" class="p-2.5 border border-bronze-800 hover:border-champagne-400 text-ivory-300 hover:text-champagne-400 transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Direcciones Madrid & Sevilla -->
+                <div class="lg:col-span-4 space-y-5">
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-champagne-400 block">Nuestras Boutiques</span>
+                    <div class="space-y-4 text-xs">
+                        <div>
+                            <p class="text-ivory-100 font-semibold uppercase tracking-wider">Madrid · Barrio de Salamanca</p>
+                            <p class="text-ivory-400 mt-0.5">Calle de Jorge Juan, 42 · Mar–Dom 09:00 – 21:30</p>
+                        </div>
+                        <div>
+                            <p class="text-ivory-100 font-semibold uppercase tracking-wider">Sevilla · Plaza Nueva</p>
+                            <p class="text-ivory-400 mt-0.5">Calle Méndez Núñez, 14 · Mar–Dom 09:00 – 21:30</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suscripción Club Privado -->
+                <div class="lg:col-span-4 space-y-4">
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-champagne-400 block">Le Cercle Noir</span>
+                    <p class="text-xs text-ivory-400 leading-relaxed">
+                        Únete a nuestro círculo privado para recibir invitaciones a catas de temporada y acceso anticipado a ediciones limitadas.
+                    </p>
+                    <form id="club-form" class="flex">
+                        <input type="email" required placeholder="tu@correo.com" class="w-full px-4 py-3 bg-obsidian-900 border border-bronze-800 focus:border-champagne-400 text-xs text-ivory-100 placeholder:text-ivory-400/50 focus:outline-none">
+                        <button type="submit" class="px-5 py-3 bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 text-[11px] uppercase tracking-[0.2em] font-semibold shrink-0 transition-colors">
+                            Acceder
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-ivory-400 tracking-wider">
+                <p>© 2026 NOIR & SUCRE HAUTE PÂTISSERIE. TODOS LOS DERECHOS RESERVADOS.</p>
+                <p class="uppercase tracking-[0.2em] text-champagne-400/80">París · Madrid · Sevilla</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE VISTA RÁPIDA (NOTAS DE CATA, INGREDIENTES Y ALÉRGENOS) -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-md">
+        <div class="bg-obsidian-800 border border-bronze-700 max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 relative">
+            <button id="close-quickview" aria-label="Cerrar detalle" class="absolute top-4 right-4 z-10 p-2 bg-obsidian-950/80 border border-bronze-800 text-ivory-100 hover:text-champagne-400">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="md:col-span-5 bg-obsidian-950 aspect-square md:aspect-auto">
+                <img id="qv-image" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <div class="md:col-span-7 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                <div>
+                    <span id="qv-category" class="text-[10px] uppercase tracking-[0.28em] text-champagne-400"></span>
+                    <h3 id="qv-title" class="font-serif text-3xl text-ivory-100 mt-1"></h3>
+                    <p id="qv-notes" class="text-xs text-champagne-300 italic mt-1"></p>
+
+                    <div class="mt-5 pt-4 border-t border-bronze-800 space-y-3 text-xs">
+                        <div>
+                            <span class="uppercase tracking-wider text-ivory-400 block mb-1">Composición & Origen</span>
+                            <p id="qv-ingredients" class="text-ivory-200 font-light leading-relaxed"></p>
+                        </div>
+                        <div>
+                            <span class="uppercase tracking-wider text-ivory-400 block mb-1">Alérgenos</span>
+                            <p id="qv-allergens" class="text-ivory-300 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-bronze-800 flex items-center justify-between gap-4">
+                    <span id="qv-price" class="font-serif text-3xl text-champagne-400"></span>
+                    <button id="qv-add-btn" class="px-6 py-3.5 bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+                        Añadir a la Caja
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. CESTA DESLIZANTE (DRAWER) & PROCESO DE PEDIDO -->
+    <div id="cart-overlay" class="fixed inset-0 bg-obsidian-950/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cart-drawer" aria-label="Caja de selección" class="fixed top-0 right-0 h-full w-full max-w-md bg-obsidian-900 border-l border-bronze-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- Cabecera Caja -->
+        <div class="px-6 py-5 border-b border-bronze-800 flex items-center justify-between bg-obsidian-950">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.28em] text-champagne-400 block">Selección Privada</span>
+                <h2 class="font-serif text-2xl text-ivory-100">Tu Caja Noir & Sucre</h2>
+            </div>
+            <button id="close-cart-btn" aria-label="Cerrar caja" class="p-2 border border-bronze-800 hover:border-champagne-400 text-ivory-200">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Artículos -->
+        <div id="cart-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Renderizado dinámico JS -->
+        </div>
+
+        <!-- Opciones de Regalo y Totales -->
+        <div class="p-6 bg-obsidian-950 border-t border-bronze-800 space-y-5">
+            <!-- Opción Envoltorio Regalo Gratuito -->
+            <label class="flex items-start gap-3 cursor-pointer p-3 border border-bronze-800 bg-obsidian-900/70">
+                <input type="checkbox" id="gift-wrap-checkbox" checked class="mt-0.5 accent-[#D4AF37]">
+                <div class="text-xs">
+                    <span class="text-ivory-100 font-medium block">Estuche Rígido Negro Mate & Lazo Dorado</span>
+                    <span class="text-ivory-400">Envoltorio de cortesía con tarjeta lacrada incluida.</span>
+                </div>
+            </label>
+
+            <div class="space-y-2 text-xs">
+                <div class="flex justify-between text-ivory-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">0,00 €</span>
+                </div>
+                <div class="flex justify-between text-ivory-400">
+                    <span>Entrega Refrigerada / Recogida</span>
+                    <span class="text-champagne-400">Cortesía</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-3 border-t border-bronze-800">
+                    <span class="text-xs uppercase tracking-[0.2em] text-ivory-100">Total</span>
+                    <span id="cart-total" class="font-serif text-3xl text-champagne-400">0,00 €</span>
+                </div>
+            </div>
+
+            <button id="place-order-btn" disabled class="w-full py-4 bg-champagne-400 hover:bg-champagne-300 disabled:bg-bronze-800 disabled:text-ivory-400 disabled:cursor-not-allowed text-obsidian-950 text-xs uppercase tracking-[0.24em] font-semibold transition-all">
+                Confirmar Pedido
+            </button>
+        </div>
+    </aside>
+
+    <!-- MODAL DE CONFIRMACIÓN DE PEDIDO -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/90 backdrop-blur-md">
+        <div class="bg-obsidian-800 border border-champagne-400/60 max-w-md w-full p-8 sm:p-10 text-center space-y-6 shadow-2xl">
+            <div class="w-14 h-14 mx-auto border border-champagne-400 flex items-center justify-center text-champagne-400">
+                <i data-lucide="check" class="w-7 h-7"></i>
+            </div>
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-champagne-400">Orden Registrada</span>
+                <h3 class="font-serif text-3xl text-ivory-100 mt-1">Gracias por su Confianza</h3>
+            </div>
+            <p id="order-receipt-summary" class="text-xs text-ivory-300 leading-relaxed"></p>
+            <div class="py-3 px-4 bg-obsidian-950 border border-bronze-800 text-xs">
+                <span class="text-ivory-400">Referencia de Obrador: </span>
+                <span id="order-ref-number" class="font-mono text-champagne-400 font-bold">#NS-2026</span>
+            </div>
+            <button id="close-order-modal" class="w-full py-3.5 bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 text-xs uppercase tracking-[0.22em] font-semibold">
+                Volver a la Colección
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+    <div id="toast-rack" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- JAVASCRIPT DE LA APLICACIÓN -->
+    <script>
+        lucide.createIcons();
+
+        // 1. COLECCIÓN DE 8 CREACIONES EXCLUSIVAS
+        const collectionPieces = [
+            {
+                id: 'ns-01',
+                name: "L'Obsidienne Noire",
+                category: 'Entremets de Autor',
+                notes: 'Cacao Chuao 75% · Avellana del Piamonte · Oro 24k',
+                price: 14.50,
+                ingredients: 'Ganache montada de cacao venezolano Chuao 75%, praliné crujiente de avellana tostada IGP Piamonte, bizcocho húmedo sin harina y glaseado espejo oscuro.',
+                allergens: 'Lácteos, frutos de cáscara (avellana), huevo, soja.',
+                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                id: 'ns-02',
+                name: 'Tarte Yuzu & Sésamo Negro',
+                category: 'Entremets de Autor',
+                notes: 'Yuzu de Kochi · Sésamo Tostado · Merengue Italiano',
+                price: 13.00,
+                ingredients: 'Masa sablé de carbón vegetal y sésamo negro, cremoso ácido de yuzu japonés, praliné de sésamo y nube ligera de merengue sopleteado.',
+                allergens: 'Gluten, huevo, lácteos, sésamo.',
+                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                id: 'ns-03',
+                name: 'Croissant Bicolor Cacao & Vainilla',
+                category: 'Viennoiserie',
+                notes: 'Mantequilla AOP · Cacao Alcalinizado · Vainilla Bourbon',
+                price: 5.80,
+                ingredients: 'Masa fermentada 48h con mantequilla de Charentes-Poitou AOP, lámina exterior de cacao puro y corazón de crema diplomática de vainilla de Madagascar.',
+                allergens: 'Gluten, lácteos, huevo.',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                id: 'ns-04',
+                name: 'Pain Suisse Gianduja',
+                category: 'Viennoiserie',
+                notes: 'Brioche Hojaldrada · Gianduja · Flor de Sal',
+                price: 6.40,
+                ingredients: 'Brioche laminada de fermentación lenta, crema pastelera de cacao tostado, lingote de gianduja artesanal y escamas de flor de sal de Guérande.',
+                allergens: 'Gluten, lácteos, huevo, frutos de cáscara (avellana).',
+                image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                id: 'ns-05',
+                name: 'Coffret Macarons Haute Couture',
+                category: 'Bombonería & Macarons',
+                notes: 'Rosa Damascena · Pistacho · Caramelo Ahumado',
+                price: 28.00,
+                ingredients: 'Estuche de 12 macarons elaborados con almendra Marcona superfina: Rosa y Lichi, Pistacho de Bronte, Caramelo Salado Ahumado y Ganache 70%.',
+                allergens: 'Frutos de cáscara (almendra, pistacho), huevo, lácteos.',
+                image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                id: 'ns-06',
+                name: 'Éclair Noir Pistacho & Azahar',
+                category: 'Bombonería & Macarons',
+                notes: 'Pasta Choux · Pistacho Tostado · Agua de Azahar',
+                price: 7.50,
+                ingredients: 'Pasta choux crujiente con craquelin oscuro, crema sedosa de pistacho verde tostado con un matiz sutil de azahar sevillano y glaseado negro.',
+                allergens: 'Gluten, huevo, lácteos, frutos de cáscara (pistacho).',
+                image: 'https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                id: 'ns-07',
+                name: 'Lingote Madagascar 80%',
+                category: 'Sin Gluten',
+                notes: 'Cacao Origen Único · Haba Tonka · Almendra',
+                price: 13.50,
+                ingredients: 'Dacquoise de almendra sin harina de trigo, mousse aérea de chocolate negro Sambirano 80% infusionado con haba tonka y cacao puro tamizado.',
+                allergens: 'Frutos de cáscara (almendra), huevo, lácteos. (Sin gluten).',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85'
+            },
+            {
+                id: 'ns-08',
+                name: 'Pavlova Frutos Negros & Violeta',
+                category: 'Sin Gluten',
+                notes: 'Merengue Francés · Mora Silvestre · Chantilly Violeta',
+                price: 12.50,
+                ingredients: 'Cáscara crujiente de merengue francés secado a baja temperatura, compota de moras y grosellas negras con chantilly ligera perfumada con violeta.',
+                allergens: 'Huevo, lácteos. (Sin gluten).',
+                image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85'
+            }
+        ];
+
+        let activeFilter = 'Todas';
+        let cart = [];
+
+        function formatPrice(val) {
+            return val.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function notify(text) {
+            const rack = document.getElementById('toast-rack');
+            const el = document.createElement('div');
+            el.className = 'toast-anim bg-obsidian-800 border border-champagne-400/70 text-ivory-100 px-5 py-3.5 shadow-2xl flex items-center gap-3 text-xs tracking-wide pointer-events-auto';
+            el.innerHTML = `<span class="w-1.5 h-1.5 bg-champagne-400"></span><span>${text}</span>`;
+            rack.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        // 2. RENDERIZAR CATÁLOGO
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const items = activeFilter === 'Todas'
+                ? collectionPieces
+                : collectionPieces.filter(p => p.category === activeFilter || (activeFilter === 'Sin Gluten' && p.allergens.includes('Sin gluten')));
+
+            grid.innerHTML = items.map(piece => `
+                <article class="editorial-card flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-950">
+                            <img 
+                                src="${piece.image}" 
+                                alt="${piece.name}" 
+                                class="w-full h-full object-cover brightness-95 group-hover:scale-105 transition-transform duration-700"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x750/171513/D4AF37?text=${encodeURIComponent(piece.name)}';"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-70"></div>
+                            
+                            <!-- Botón Vista Rápida -->
+                            <button 
+                                onclick="openQuickView('${piece.id}')" 
+                                class="absolute top-3.5 right-3.5 px-3 py-1.5 bg-obsidian-950/85 hover:bg-champagne-400 text-ivory-100 hover:text-obsidian-950 border border-bronze-800 text-[10px] uppercase tracking-[0.2em] transition-all backdrop-blur-sm"
+                            >
+                                Notas & Alérgenos
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-champagne-400">${piece.category}</span>
+                            <h3 class="font-serif text-2xl text-ivory-100 mt-1.5 leading-snug">${piece.name}</h3>
+                            <p class="text-xs text-ivory-400 mt-2 font-light leading-relaxed">${piece.notes}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-3 border-t border-bronze-800/70 flex items-center justify-between gap-3">
+                        <span class="font-serif text-2xl text-champagne-400">${formatPrice(piece.price)}</span>
+                        <button 
+                            onclick="addItemToCart('${piece.id}')" 
+                            class="px-4 py-2.5 border border-bronze-700 hover:border-champagne-400 hover:bg-champagne-400 text-ivory-100 hover:text-obsidian-950 text-[11px] uppercase tracking-[0.18em] font-medium transition-all"
+                        >
+                            Añadir a la Caja
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filtros de pestaña
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('border-champagne-400', 'text-champagne-400', 'font-semibold');
+                    b.classList.add('border-transparent', 'text-ivory-400');
+                });
+                btn.classList.remove('border-transparent', 'text-ivory-400');
+                btn.classList.add('border-champagne-400', 'text-champagne-400', 'font-semibold');
+                activeFilter = btn.dataset.filter;
+                renderCatalog();
+            });
+        });
+
+        // 3. MODAL VISTA RÁPIDA (INGREDIENTES Y ALÉRGENOS)
+        const qvModal = document.getElementById('quickview-modal');
+        function openQuickView(id) {
+            const item = collectionPieces.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('qv-image').src = item.image;
+            document.getElementById('qv-image').alt = item.name;
+            document.getElementById('qv-category').textContent = item.category;
+            document.getElementById('qv-title').textContent = item.name;
+            document.getElementById('qv-notes').textContent = item.notes;
+            document.getElementById('qv-ingredients').textContent = item.ingredients;
+            document.getElementById('qv-allergens').textContent = item.allergens;
+            document.getElementById('qv-price').textContent = formatPrice(item.price);
+
+            const addBtn = document.getElementById('qv-add-btn');
+            addBtn.onclick = () => {
+                addItemToCart(item.id);
+                qvModal.classList.add('hidden');
+                qvModal.classList.remove('flex');
+            };
+
+            qvModal.classList.remove('hidden');
+            qvModal.classList.add('flex');
+        }
+
+        document.getElementById('close-quickview').addEventListener('click', () => {
+            qvModal.classList.add('hidden');
+            qvModal.classList.remove('flex');
+        });
+        qvModal.addEventListener('click', (e) => {
+            if (e.target === qvModal) {
+                qvModal.classList.add('hidden');
+                qvModal.classList.remove('flex');
+            }
+        });
+
+        // 4. ATELIER DE ALTA COSTURA DULCE (CONFIGURADOR INTERACTIVO)
+        const baseSelect = document.getElementById('atelier-base');
+        const mousseSelect = document.getElementById('atelier-mousse');
+        const glazeSelect = document.getElementById('atelier-glaze');
+        const inscriptionInput = document.getElementById('atelier-inscription');
+        const sizeInputs = document.querySelectorAll('input[name="atelierSize"]');
+
+        function refreshAtelier() {
+            const sizeRadio = document.querySelector('input[name="atelierSize"]:checked');
+            const baseOpt = baseSelect.options[baseSelect.selectedIndex];
+            const mousseOpt = mousseSelect.options[mousseSelect.selectedIndex];
+            const glazeOpt = glazeSelect.options[glazeSelect.selectedIndex];
+
+            const total = parseFloat(sizeRadio.dataset.price)
+                        + parseFloat(baseOpt.dataset.extra)
+                        + parseFloat(mousseOpt.dataset.extra)
+                        + parseFloat(glazeOpt.dataset.extra);
+
+            // Actualizar textos y cotas
+            document.getElementById('blueprint-dimensions').textContent = sizeRadio.dataset.dim;
+            document.getElementById('spec-size').textContent = `${sizeRadio.value} (${sizeRadio.dataset.dim.split('·')[0].trim()})`;
+            document.getElementById('spec-base').textContent = baseOpt.value;
+            document.getElementById('spec-mousse').textContent = mousseOpt.value;
+            document.getElementById('spec-glaze').textContent = glazeOpt.value;
+            document.getElementById('atelier-total-price').textContent = formatPrice(total);
+
+            // Actualizar capas SVG
+            document.getElementById('layer-base').setAttribute('fill', baseOpt.dataset.color);
+            document.getElementById('layer-mousse').setAttribute('fill', mousseOpt.dataset.color);
+            document.getElementById('layer-insert').setAttribute('fill', mousseOpt.dataset.insert);
+            document.getElementById('layer-glaze').setAttribute('fill', glazeOpt.dataset.color);
+            document.getElementById('layer-glaze-top').setAttribute('fill', glazeOpt.dataset.color);
+
+            // Intensidad de pan de oro en SVG
+            const goldGroup = document.getElementById('gold-leaf-accent');
+            goldGroup.style.transform = glazeOpt.dataset.gold === 'rich' ? 'scale(1.22)' : 'scale(1)';
+            goldGroup.style.transformOrigin = '140px 70px';
+
+            // Dedicatoria
+            const text = inscriptionInput.value.trim();
+            document.getElementById('atelier-inscription-preview').textContent = text ? `“${text}”` : 'Sin dedicatoria';
+
+            return {
+                size: sizeRadio.value,
+                base: baseOpt.value,
+                mousse: mousseOpt.value,
+                glaze: glazeOpt.value,
+                inscription: text,
+                price: total
+            };
+        }
+
+        sizeInputs.forEach(r => r.addEventListener('change', refreshAtelier));
+        baseSelect.addEventListener('change', refreshAtelier);
+        mousseSelect.addEventListener('change', refreshAtelier);
+        glazeSelect.addEventListener('change', refreshAtelier);
+        inscriptionInput.addEventListener('input', refreshAtelier);
+
+        document.getElementById('atelier-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const config = refreshAtelier();
+            const details = `${config.size} · ${config.base} · ${config.mousse} · ${config.glaze}` + (config.inscription ? ` · Placa: "${config.inscription}"` : '');
+
+            cart.push({
+                id: `atelier-${Date.now()}`,
+                name: 'Creación Atelier a Medida',
+                price: config.price,
+                quantity: 1,
+                details: details,
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80'
+            });
+
+            renderCart();
+            notify('Creación a medida incorporada a tu caja');
+            openCartDrawer();
+        });
+
+        // 5. RESERVA DE DEGUSTACIÓN
+        document.getElementById('tasting-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value.trim();
+            const menu = document.getElementById('res-menu').value;
+            const guests = document.getElementById('res-guests').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+
+            const code = '#NS-' + Math.floor(100 + Math.random() * 899);
+            document.getElementById('res-code').textContent = code;
+            document.getElementById('res-summary-text').textContent =
+                `Mesa reservada a nombre de ${name} para ${guests} el ${date} (${time}). Selección: ${menu}.`;
+
+            const box = document.getElementById('reservation-confirmation');
+            box.classList.remove('hidden');
+            notify('Reserva confirmada en nuestro salón privado');
+        });
+
+        // 6. CESTA DESLIZANTE & PROCESO DE PEDIDO
+        function addItemToCart(id) {
+            const product = collectionPieces.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    image: product.image
+                });
+            }
+
+            renderCart();
+            notify(`${product.name} añadido a la caja`);
+        }
+
+        function changeQty(idx, delta) {
+            cart[idx].quantity += delta;
+            if (cart[idx].quantity <= 0) {
+                cart.splice(idx, 1);
+            }
+            renderCart();
+        }
+
+        function deleteCartItem(idx) {
+            cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-list');
+            const countEl = document.getElementById('cart-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const orderBtn = document.getElementById('place-order-btn');
+
+            const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+            const totalAmount = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
+            countEl.textContent = totalQty;
+            subtotalEl.textContent = formatPrice(totalAmount);
+            totalEl.textContent = formatPrice(totalAmount);
+            orderBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 space-y-3">
+                        <i data-lucide="shopping-bag" class="w-8 h-8 text-bronze-600"></i>
+                        <p class="font-serif text-2xl text-ivory-200">Su caja está vacía</p>
+                        <p class="text-xs text-ivory-400 max-w-xs font-light">Seleccione piezas de nuestra colección o diseñe una creación exclusiva en el Atelier.</p>
+                    </div>
+                `;
+            } else {
+                list.innerHTML = cart.map((item, i) => `
+                    <div class="p-4 bg-obsidian-800 border border-bronze-800 flex gap-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover bg-obsidian-950 shrink-0">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="font-serif text-lg text-ivory-100 leading-tight">${item.name}</h4>
+                                    <button onclick="deleteCartItem(${i})" aria-label="Eliminar" class="text-ivory-400 hover:text-champagne-400">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                ${item.details ? `<p class="text-[11px] text-ivory-400 mt-1 leading-snug">${item.details}</p>` : ''}
+                            </div>
+
+                            <div class="flex items-center justify-between mt-3 pt-2 border-t border-bronze-800/70">
+                                <div class="flex items-center border border-bronze-800 bg-obsidian-900">
+                                    <button onclick="changeQty(${i}, -1)" class="w-7 h-7 text-ivory-200 hover:text-champagne-400 text-xs">-</button>
+                                    <span class="px-2.5 text-xs text-ivory-100">${item.quantity}</span>
+                                    <button onclick="changeQty(${i}, 1)" class="w-7 h-7 text-ivory-200 hover:text-champagne-400 text-xs">+</button>
+                                </div>
+                                <span class="font-serif text-lg text-champagne-400">${formatPrice(item.price * item.quantity)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartDrawer = document.getElementById('cart-drawer');
+
+        function openCartDrawer() {
+            cartOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                cartOverlay.classList.remove('opacity-0');
+                cartDrawer.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeCartDrawer() {
+            cartOverlay.classList.add('opacity-0');
+            cartDrawer.classList.add('translate-x-full');
+            setTimeout(() => cartOverlay.classList.add('hidden'), 300);
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+        cartOverlay.addEventListener('click', closeCartDrawer);
+
+        // Confirmación de pedido
+        const orderModal = document.getElementById('order-success-modal');
+        document.getElementById('place-order-btn').addEventListener('click', () => {
+            const giftWrap = document.getElementById('gift-wrap-checkbox').checked;
+            const totalText = document.getElementById('cart-total').textContent;
+            const ref = '#NS-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('order-ref-number').textContent = ref;
+            document.getElementById('order-receipt-summary').textContent =
+                `Hemos recibido su selección por valor de ${totalText}${giftWrap ? ' con estuche rígido negro mate y lazo dorado de cortesía' : ''}. Nuestro obrador preparará su pedido con el máximo rigor.`;
+
+            closeCartDrawer();
+            cart = [];
+            renderCart();
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+        });
+
+        document.getElementById('close-order-modal').addEventListener('click', () => {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+        });
+
+        // Suscripción Club
+        document.getElementById('club-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            notify('Bienvenido a Le Cercle Noir');
+        });
+
+        // Menú móvil
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Inicialización
+        renderCatalog();
+        refreshAtelier();
+        renderCart();
+    </script>
+</body>
+</html>
